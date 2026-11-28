@@ -6,6 +6,8 @@ All notable changes to NoBlame are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-28
+
 ### Added
 
 - **Check out and reset local** on a remote branch whose local branch exists (graph and
