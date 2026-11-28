@@ -40,7 +40,9 @@ limited to the folder or file given: see [cli.md](cli.md#task-windows-m8).
   changes to 3 files…"; with conflicted files the question says how many it marks resolved).
   A right click on a chosen file keeps the choice; on another file it chooses that one. The
   choice lapses when the cursor moves from outside (another file shown, the next file after
-  staging). `VirtualList` passes each press and move with its keys (`RowGesture`) and marks
+  staging): that file is then chosen alone and ranges start there, as if it had been clicked
+  (`settled` in `lib/pick.ts`; owner request 2026-11-28), so Space then Shift+click chooses
+  from the next file. `VirtualList` passes each press and move with its keys (`RowGesture`) and marks
   chosen rows with `aria-selected` (`aria-multiselectable`).
 - **Files shown** (Settings → Commit, `commit.fileDisplay`, owner request 2026-11-13): the name
   first with its folder greyed after it, in git's order (`nameFirst`, the default), or the folder

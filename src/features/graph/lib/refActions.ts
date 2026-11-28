@@ -36,6 +36,13 @@ export interface RefActions {
   checkoutCommit: (commit: StartPoint) => void;
   /** Checks out a remote branch as a new local branch that tracks it. */
   checkoutRemote: (remote: RefTargetDto) => void;
+  /** The local branch of the remote branch `remote` (`origin/x` → `x`) when it exists. */
+  localOf: (remote: string) => string | null;
+  /**
+   * "Check out and reset local": checks out the local branch moved to the remote branch at
+   * once, only when it has no commit of its own (a toast says why not).
+   */
+  checkoutResetLocal: (local: string, remote: string) => void;
   createBranch: (start: StartPoint) => void;
   createTag: (start: StartPoint) => void;
   renameBranch: (branch: RefTargetDto) => void;

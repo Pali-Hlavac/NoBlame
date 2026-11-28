@@ -55,7 +55,10 @@ the chosen branch and **Delete** deletes the chosen branch or tag (both ask firs
 
 Tab shortcuts do nothing while a dialog is open, so they never act on a tab you cannot see.
 
-Every button and control can be reached with **Tab** and shows a visible focus ring.
+Every button and control can be reached with **Tab** and shows a visible focus ring. Lists
+(the commit graph, the Commit module's files, trees) show a thin outline around the row you are
+on instead of a ring around the whole list. The diff and Git's output show their ring only when
+you reach them with **Tab**.
 
 ## Changing a shortcut
 

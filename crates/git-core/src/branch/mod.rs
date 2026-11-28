@@ -5,6 +5,7 @@
 //! branch or tag holds (`unique.rs`), so the confirmation can name what would be lost.
 //! `upstream.rs` lists, counts, sets and unsets the upstreams of local branches.
 
+mod reset_local;
 mod tag;
 mod unique;
 mod upstream;
@@ -15,6 +16,7 @@ use gix::bstr::BStr;
 
 use crate::cli::{GitError, GitOutput};
 
+pub use reset_local::{LocalReset, checkout_reset_local};
 pub use tag::{create_tag, delete_tag};
 pub use unique::{UniqueCommits, commits_not_in, unique_commits};
 pub use upstream::{
@@ -65,6 +67,17 @@ pub enum BranchError {
     /// HEAD is not on a branch (detached), so there is no current branch to push or pull.
     #[error("HEAD is not on a branch")]
     Detached,
+    /// The local branch has commits its remote branch lacks, so moving it there would lose
+    /// them; nothing was done.
+    #[error("{branch} has {ahead} commits that {remote} does not have")]
+    Diverged {
+        /// The local branch (`main`).
+        branch: String,
+        /// The remote branch (`origin/main`).
+        remote: String,
+        /// Commits only the local branch holds.
+        ahead: u32,
+    },
     /// The branch has no upstream on a named remote, so a plain push does not know where to go.
     #[error("{branch} has no upstream on a remote")]
     NoRemoteUpstream {

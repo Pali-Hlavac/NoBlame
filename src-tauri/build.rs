@@ -83,6 +83,7 @@ const APP_COMMANDS: &[&str] = &[
     "get_change_counts",
     "checkout_branch",
     "checkout_commit",
+    "checkout_reset_local",
     "create_branch",
     "rename_branch",
     "get_unique_commits",

@@ -2,6 +2,7 @@ import type { CSSProperties, MouseEvent } from "react";
 
 import type { CommitRowDto, DateDisplay } from "@/shared/ipc/bindings";
 import { cn } from "@/shared/lib/cn";
+import { ACTIVE_ROW_FOCUS } from "@/shared/lib/focusStyles";
 
 import type { ColumnLayout } from "../lib/columns";
 import { ROW_HEIGHT_PX } from "../lib/constants";
@@ -79,7 +80,9 @@ export function GraphRows(props: GraphRowsProps) {
           aria-label={`${artificial.title}: ${artificial.detail}`}
           className={cn(
             ROW_CLASS,
-            isSelected ? "bg-accent text-accent-foreground" : "hover:bg-muted/60",
+            isSelected
+              ? cn("bg-accent text-accent-foreground", ACTIVE_ROW_FOCUS)
+              : "hover:bg-muted/60",
           )}
         >
           <span aria-hidden />
@@ -103,7 +106,7 @@ export function GraphRows(props: GraphRowsProps) {
         className={cn(
           ROW_CLASS,
           isSelected
-            ? "bg-accent text-accent-foreground"
+            ? cn("bg-accent text-accent-foreground", ACTIVE_ROW_FOCUS)
             : cn("hover:bg-muted/60", byAuthor && "bg-primary/10"),
         )}
       >

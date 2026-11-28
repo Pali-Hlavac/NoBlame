@@ -1,13 +1,12 @@
 import { PersonBadge } from "@/shared/components/PersonBadge";
-import type { CommitRowDto, DateDisplay, GraphColumnId } from "@/shared/ipc/bindings";
+import type { CommitRowDto, DateDisplay, GraphColumnId, RefLabel } from "@/shared/ipc/bindings";
 import { cn } from "@/shared/lib/cn";
 
 import type { SuperprojectLabelOf } from "../hooks/useSuperprojectLabels";
 import type { LinkOf } from "../hooks/useUpstreamLinks";
 import { formatCommitDate, formatRelativeDate, shortId } from "../lib/format";
+import { CommitLabels } from "./CommitLabels";
 import { RefBadge } from "./RefBadge";
-import { StashBadge } from "./StashBadge";
-import { SuperprojectBadge } from "./SuperprojectBadge";
 
 export interface CommitCellProps {
   id: GraphColumnId;
@@ -29,6 +28,24 @@ export interface CommitCellProps {
 export function CommitCell(props: CommitCellProps) {
   const { id, text, byAuthor, dateDisplay, nowMs } = props;
   const superproject = id === "message" ? props.superprojectOf(props.row) : undefined;
+  const badge = (label: RefLabel) => {
+    const to = props.linkOf(label);
+    return (
+      <RefBadge
+        key={`${label.kind}:${label.name}`}
+        label={label}
+        link={
+          to && {
+            to,
+            up: to.row < props.row,
+            follow: () => {
+              props.onFollow(to.row);
+            },
+          }
+        }
+      />
+    );
+  };
   switch (id) {
     case "graph":
       // The canvas draws the graph below this empty cell.
@@ -36,28 +53,12 @@ export function CommitCell(props: CommitCellProps) {
     case "message":
       return (
         <span className="flex min-w-0 items-center gap-1.5 overflow-hidden">
-          {text.refs.map((label) => {
-            const to = props.linkOf(label);
-            return (
-              <RefBadge
-                key={`${label.kind}:${label.name}`}
-                label={label}
-                link={
-                  to && {
-                    to,
-                    up: to.row < props.row,
-                    follow: () => {
-                      props.onFollow(to.row);
-                    },
-                  }
-                }
-              />
-            );
-          })}
-          {superproject && <SuperprojectBadge label={superproject} />}
-          {text.stashes.map((stash) => (
-            <StashBadge key={stash.index} stash={stash} />
-          ))}
+          <CommitLabels
+            refs={text.refs}
+            refBadge={badge}
+            superproject={superproject}
+            stashes={text.stashes}
+          />
           <span className="truncate">
             {text.summary}
             {props.showMessageBody && text.body && (

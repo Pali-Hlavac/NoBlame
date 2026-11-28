@@ -47,7 +47,8 @@ In **Settings → Submodules**:
 
 Open a submodule in its own tab, and its commit graph shows, in purple, which branches of your
 main repository record each commit: `app: main` means the branch `main` of `app` uses that
-commit of the submodule.
+commit of the submodule. When several branches use the same commit, their labels are stacked
+like cards; point at the stack to see them all.
 
 ## What changed in a submodule
 

@@ -76,7 +76,7 @@ describe("JobsIndicator", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     ipc.listeners.length = 0;
-    useJobsPanel.setState({ open: false, expanded: null });
+    useJobsPanel.setState({ open: false, expanded: null, seenUpTo: 0 });
   });
 
   it("shows nothing until a job ran", async () => {
@@ -107,6 +107,21 @@ describe("JobsIndicator", () => {
     await user.click(screen.getByRole("button", { name: /Log \(1\)/ }));
     expect(await screen.findByText(/From https:\/\/example.com\/app/)).toBeVisible();
     expect(ipc.getJobOutput).toHaveBeenCalledWith(7, 0);
+  });
+
+  it("turns red after a job failed, until the list was opened", async () => {
+    const user = userEvent.setup();
+    ipc.listJobs.mockResolvedValue([
+      job({ id: 9, state: "failed", progress: null, message: "no remote", finishedAt: 1 }),
+      job({ state: "succeeded", progress: null, finishedAt: 1 }),
+    ]);
+    renderIndicator();
+    const button = await screen.findByRole("button", { name: /^Jobs: 1 failed/ });
+    expect(button).toHaveClass("text-destructive");
+    await user.click(button);
+    await user.keyboard("{Escape}");
+    const seen = await screen.findByRole("button", { name: /^Jobs\. Show/ });
+    expect(seen).not.toHaveClass("text-destructive");
   });
 
   it("follows job events and announces how a job ended", async () => {

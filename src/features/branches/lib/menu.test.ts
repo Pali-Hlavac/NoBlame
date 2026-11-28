@@ -12,6 +12,8 @@ function actions(): RefActions {
     checkoutBranch: vi.fn(),
     checkoutCommit: vi.fn(),
     checkoutRemote: vi.fn(),
+    localOf: () => null,
+    checkoutResetLocal: vi.fn(),
     createBranch: vi.fn(),
     createTag: vi.fn(),
     renameBranch: vi.fn(),
@@ -78,6 +80,21 @@ describe("branchMenu", () => {
       "copy-name",
     ]);
     expect(branchMenu(entry("head", "HEAD", true), actions(), copy)).toEqual([]);
+  });
+
+  it("offers to check out and reset the local branch of a remote one when it exists", () => {
+    const refs = {
+      ...actions(),
+      localOf: (remote: string) => (remote === "origin/x" ? "x" : null),
+    };
+    const menu = branchMenu(entry("remote", "origin/x"), refs, vi.fn());
+    expect(ids(menu).slice(0, 2)).toEqual(["checkout", "checkout-reset"]);
+    const reset = menu.find((item) => item.type === "item" && item.id === "checkout-reset");
+    if (reset?.type === "item") reset.run();
+    expect(refs.checkoutResetLocal).toHaveBeenCalledWith("x", "origin/x");
+    expect(ids(branchMenu(entry("remote", "origin/y"), refs, vi.fn()))).not.toContain(
+      "checkout-reset",
+    );
   });
 
   it("sets, changes and removes a local branch's upstream", () => {

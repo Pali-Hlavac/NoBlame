@@ -145,22 +145,22 @@ left empty are hidden. It filters again when the content changes (git settings l
 
 Settings shown there (stored in `settings.json`, see `src-tauri/src/settings/types.rs`):
 
-| Section              | Setting                                                                 | Default |
-| -------------------- | ----------------------------------------------------------------------- | ------- |
-| Appearance           | Theme (System, Light, Dark)                                             | System  |
-| Commit graph         | Highlight the selected commit                                           | on      |
-| Commit graph         | Show uncommitted changes as (rows, header summary, not shown)           | rows    |
-| Commit graph         | Show the rest of the message (greyed, after the subject)                | off     |
-| Commit               | Files in the lists: name then folder, or folder then name by path       | name    |
-| Repositories         | Show the actions button (…) on repositories                             | on      |
-| Repositories         | Show the number of uncommitted files beside repositories                | off     |
-| Repositories         | Quick buttons: Pull, Push on repositories; Pull all, Push all on groups | none    |
-| Fetch, pull and push | Show git's output in a window while they run                            | off     |
-| Fetch, pull and push | Close the window when they succeed                                      | on      |
-| Submodules           | Fetch the submodules too                                                | on      |
-| Submodules           | Update the submodules after pull and checkout                           | off     |
-| Task windows         | Close a task window once its action succeeded                           | off     |
-| Updates              | Look for a new version when NoBlame starts (release builds)             | on      |
+| Section              | Setting                                                                                   | Default |
+| -------------------- | ----------------------------------------------------------------------------------------- | ------- |
+| Appearance           | Theme (System, Light, Dark)                                                               | System  |
+| Commit graph         | Highlight the selected commit                                                             | on      |
+| Commit graph         | Show uncommitted changes as (rows, header summary, not shown)                             | rows    |
+| Commit graph         | Show the rest of the message (greyed, after the subject)                                  | off     |
+| Commit               | Files in the lists: name then folder, or folder then name by path                         | name    |
+| Repositories         | Show the actions button (…) on repositories                                               | on      |
+| Repositories         | Show the number of uncommitted files beside repositories                                  | off     |
+| Repositories         | Quick buttons: Pull, Fetch, Push on repositories; Pull all, Fetch all, Push all on groups | none    |
+| Fetch, pull and push | Show git's output in a window while they run                                              | off     |
+| Fetch, pull and push | Close the window when they succeed                                                        | on      |
+| Submodules           | Fetch the submodules too                                                                  | on      |
+| Submodules           | Update the submodules after pull and checkout                                             | off     |
+| Task windows         | Close a task window once its action succeeded                                             | off     |
+| Updates              | Look for a new version when NoBlame starts (release builds)                               | on      |
 
 **Keyboard shortcuts** lists every shortcut by where it works (General, Repository, Tabs,
 History, Commit, Modules), and each can be changed (M7 slice 8):

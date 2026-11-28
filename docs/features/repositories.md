@@ -67,11 +67,13 @@ Owner requests 2026-10-28 and 2026-11-02, M5 slice 6. **Settings → Repositorie
 buttons** (`repositories.buttons`, none by default) adds icon buttons before the **…** button,
 shown on hover or focus like it:
 
-- **Pull** and **Push** on each repository row (Open, Groups and Recent; not submodules or
-  missing folders): the same actions as in the **…** menu (`button: "pull" | "push"` on a
-  `RepositoryAction`).
-- **Pull all** and **Push all** on each group row (`GroupAction`s from `GroupActionsContext`,
-  also listed in the group's menu after Open all; disabled for an empty group).
+- **Pull**, **Fetch** and **Push** on each repository row (Open, Groups and Recent; not
+  submodules or missing folders): the same actions as in the **…** menu (`button: "pull" |
+"fetch" | "push"` on a `RepositoryAction`; Fetch added 2026-11-28).
+- **Pull all**, **Fetch all** and **Push all** on each group row (`GroupAction`s from
+  `GroupActionsContext`, also listed in the group's menu after Open all; disabled for an empty
+  group). Fetch all fetches each repository's default remote, as its Fetch does, one job per
+  repository (`startBatch`).
 - While a job of the button's kind runs on that repository (or any repository of the group), the
   button shows a spinner, stays visible and is disabled (`useJobRunning`), so a second pull
   cannot start on top of the first. Named "Pull api", "Push all in Work" (with "(running)").

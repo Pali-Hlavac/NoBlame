@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { startBatch, startJob, startPull, startPushCurrent } from "@/features/jobs";
+import { startBatch, startFetch, startJob, startPull, startPushCurrent } from "@/features/jobs";
 import { openRepositories, type GroupAction, type RepositoryAction } from "@/features/repositories";
 import { useTabsStore } from "@/features/workspace";
 import { openCommit } from "./commit";
@@ -42,6 +42,8 @@ export const REPOSITORY_ACTIONS: readonly RepositoryAction[] = [
     label: "Fetch",
     icon: RefreshCwIcon,
     kind: BRANCHES,
+    button: "fetch",
+    job: "fetch",
     // Open or not: the job only needs the folder.
     run: ({ path }) => {
       fetchRepository(path, { type: "default" }, false);
@@ -118,6 +120,24 @@ export const GROUP_ACTIONS: readonly GroupAction[] = [
       startBatch(
         `Pull all in ${name}`,
         paths.map((path) => ({ path, start: () => startPull({ path, mode: "merge" }) })),
+      );
+    },
+  },
+  {
+    id: "fetch-all",
+    label: "Fetch all",
+    icon: RefreshCwIcon,
+    kind: BRANCHES,
+    button: "fetchAll",
+    job: "fetch",
+    // As each repository's Fetch: the remote plain `git fetch` picks.
+    run: ({ name, paths }) => {
+      startBatch(
+        `Fetch all in ${name}`,
+        paths.map((path) => ({
+          path,
+          start: () => startFetch({ path, target: { type: "default" }, prune: false }),
+        })),
       );
     },
   },

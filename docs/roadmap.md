@@ -1622,6 +1622,40 @@ bind`, `azreposCredentialType`, `msauthUseBroker`, `msauthFlow`, keyed by the se
 - To confirm with 0.3.1: the Draft release job makes the draft without help; macOS builds
   unsigned; Windows end to end stays green.
 
+#### The owner's notes of 2026-11-28 (see the ideas inbox)
+
+- [x] Diff: long lines no longer cut the colour of other rows short when scrolled sideways, and
+      a selection can start in the space after any line
+- [x] Diff: click or drag over the line numbers or the `+`/`-` markers to select whole lines
+      (copied without them); in a working tree diff a click still chooses the line for staging
+- [x] Lists and the diff: no yellow frame around the whole list after Space or Shift; lists
+      outline the active row, areas without rows show their ring only when reached with Tab
+- [x] Remote branches: **Check out and reset local** (only when the local branch has nothing
+      the remote one lacks)
+- [x] Graph: several tags stacked like cards, spread out on hover; local branches, remote
+      branches, stashes and a submodule's superproject branches stack the same way, one stack
+      per kind
+- [x] Toolbar Pull and Push spin while a pull, fetch or push runs for the repository on screen
+      (the quick buttons already did)
+- [x] Status bar: **Jobs** red after a failed job until the list is opened
+- [x] Quick buttons: Fetch on repositories, Fetch all on groups (also in the group's menu)
+- [x] Commit module: after Space, the next file is the start of a Shift range
+- [x] Graph menu: a refused checkout says why (the toast was lost when the menu's observer was
+      replaced; a refusal now stays 12 s)
+
+Done 2026-11-28, with tests. Checked in the running app (my instance, its own profile, a scratch
+repository with a bare remote): the tag stack and its spreading on hover, and stacks of four
+branches (the current one on top), three remote branches and two stashes on one commit, and
+four superproject branches in a submodule's graph; a refused **Check out**
+from the graph's menu (toast with git's lines and the hint); **Check out and reset local**
+refused for a local change (nothing moved), then moving `feature` 2 commits; a long line in the
+diff (every row coloured to the end when scrolled right); dragging over the line numbers
+(whole lines selected, no line chosen) and a click choosing a line; Space then Shift+click in
+the Commit module (the range starts at the next file, no frame around the list, the active row
+outlined); the Fetch quick button and the toolbar's Pull spinning during a fetch; **Jobs** red
+after the fetch failed, normal again after opening the list. Not clicked through: Fetch all on
+a group (same component as Pull all), the side-by-side drag, the Tab-only ring of the diff.
+
 ## Phase 2: shell integration
 
 Thin native add-ons that only build a command line and launch `noblame`. ADR 0018.

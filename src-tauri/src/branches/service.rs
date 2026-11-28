@@ -65,6 +65,24 @@ pub async fn checkout_branch(
     Ok(switch_branch(&git, &dir, &name, &CancellationToken::new()).await?)
 }
 
+/// Checks out the local branch `local` moved to the remote branch `remote` (`origin/main`),
+/// only when `local` has no commit `remote` lacks; returns how many commits it moved.
+pub async fn checkout_reset_local(
+    sessions: &RepoSessions,
+    id: RepoId,
+    local: String,
+    remote: String,
+) -> Result<u32, RepositoryError> {
+    let session = sessions.get(id)?;
+    let dir = work_tree(&session.repo)?;
+    let git = git()?;
+    let _writing = session.lock_writes().await;
+    let cancel = CancellationToken::new();
+    let reset =
+        git_core::branch::checkout_reset_local(&git, &dir, &local, &remote, &cancel).await?;
+    Ok(reset.moved)
+}
+
 /// Checks out `commit` without a branch.
 pub async fn checkout_commit(
     sessions: &RepoSessions,

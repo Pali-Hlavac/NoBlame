@@ -86,9 +86,22 @@ export function refEntries(
         separator("sep-copy"),
         copyName,
       ];
-    case "remote":
+    case "remote": {
+      const local = refs?.localOf(ref.name) ?? null;
       return [
         refItem("checkout", "Check out as a new local branch…", act("checkoutRemote")),
+        ...(local
+          ? [
+              refItem(
+                "checkout-reset",
+                "Check out and reset local",
+                refs &&
+                  (() => {
+                    refs.checkoutResetLocal(local, ref.name);
+                  }),
+              ),
+            ]
+          : []),
         merge,
         rebase,
         compare,
@@ -96,6 +109,7 @@ export function refEntries(
         separator("sep-copy"),
         copyName,
       ];
+    }
     case "tag":
       return [
         merge,

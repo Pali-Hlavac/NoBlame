@@ -152,13 +152,18 @@ You can pull and push repositories without opening them:
 - A repository's **…** menu has **Pull** and **Push**. Pull works like the toolbar's Pull;
   Push sends the current branch to its upstream. If the branch has none yet, NoBlame says so:
   open the repository and use **Push…** once to choose where.
-- A group's **…** menu has **Pull all** and **Push all**: every repository in the group at
-  once. Pull all always merges. When all of them have finished, one message sums it up, for
+- A repository's **…** menu also has **Fetch**.
+- A group's **…** menu has **Pull all**, **Fetch all** and **Push all**: every repository in the
+  group at once. Pull all always merges. When all of them have finished, one message sums it up, for
   example "Pull all in Work: 3 done, 1 failed", with the failed ones first and what to do about
   them.
 - To have buttons for these on the rows themselves, choose them in **Settings → Repositories →
-  Quick buttons**. They appear when you point at a row, and show a spinning circle while the
-  pull or push runs.
+  Quick buttons**: Pull, Fetch and Push on repositories, Pull all, Fetch all and Push all on
+  groups. They appear when you point at a row, and show a spinning circle while the pull, fetch
+  or push runs.
+- The **Pull** and **Push** buttons at the top of the window also spin while a pull, fetch or
+  push runs for the repository you are looking at. Switch to another repository and its buttons
+  show its own state, so you can pull several repositories at the same time.
 
 ## While it runs
 
@@ -171,6 +176,9 @@ at the bottom also shows what is running and how far it got. Click it to see all
 - **Log** shows everything Git printed.
 - **Copy command** copies the Git command, so you can run it yourself in a terminal.
 - **Output window** shows Git's output in a window of its own.
+
+When a job fails, the **Jobs** entry in the status bar turns red ("Jobs: 1 failed"). It goes
+back to normal once you have opened the list.
 
 When it ends, the message tells you what changed, or why it failed and what to do. For **Pull
 all** and **Push all** there is one message for the whole group, counting the repositories as

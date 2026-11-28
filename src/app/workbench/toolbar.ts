@@ -2,6 +2,7 @@
 import { ArchiveIcon, ArrowDownToLineIcon, GitCommitVerticalIcon } from "lucide-react";
 import { useMemo } from "react";
 
+import { useJobRunning } from "@/features/jobs";
 import { openApplyPatches } from "@/features/patches";
 import { useActiveRepository } from "@/features/repositories";
 import { openModule, type ToolbarAction } from "@/features/workbench";
@@ -27,6 +28,7 @@ const STASHES_MODULE = MODULES.find((module) => module.id === "stashes");
 export function toolbarActions(
   remote: RemoteActions | undefined,
   repoId?: number,
+  running: RemoteJobsRunning = NOTHING_RUNNING,
 ): readonly ToolbarAction[] {
   const onBranch = remote?.branch !== undefined ? remote : undefined;
   return [
@@ -35,6 +37,8 @@ export function toolbarActions(
       label: "Pull",
       icon: ArrowDownToLineIcon,
       kind: "branches",
+      // Fetch is in Pull's menu, so a fetch spins this button too.
+      running: running.pull ? "Pull is running" : running.fetch ? "Fetch is running" : undefined,
       run:
         onBranch &&
         (() => {
@@ -69,6 +73,7 @@ export function toolbarActions(
       label: "Push",
       icon: PUSH_ICON,
       kind: "branches",
+      running: running.push ? "Push is running" : undefined,
       run: onBranch?.push,
       menu: [
         { id: "push", label: "Push", icon: PUSH_ICON, run: onBranch?.push },
@@ -80,11 +85,28 @@ export function toolbarActions(
   ];
 }
 
+/** Which jobs run for the repository on screen (each repository's buttons show its own). */
+export interface RemoteJobsRunning {
+  pull: boolean;
+  fetch: boolean;
+  push: boolean;
+}
+
+const NOTHING_RUNNING: RemoteJobsRunning = { pull: false, fetch: false, push: false };
+
 /** The toolbar's actions for the active repository. */
 export function useToolbarActions(): readonly ToolbarAction[] {
   const remote = useRemoteActions();
-  const repoId = useActiveRepository().summary?.id;
-  return useMemo(() => toolbarActions(remote, repoId), [remote, repoId]);
+  const { tab, summary } = useActiveRepository();
+  const repoId = summary?.id;
+  const paths = useMemo(() => (tab ? [tab.path] : []), [tab]);
+  const pull = useJobRunning(paths, "pull");
+  const fetch = useJobRunning(paths, "fetch");
+  const push = useJobRunning(paths, "push");
+  return useMemo(
+    () => toolbarActions(remote, repoId, { pull, fetch, push }),
+    [remote, repoId, pull, fetch, push],
+  );
 }
 
 function commitAction(repoId: number | undefined): ToolbarAction {

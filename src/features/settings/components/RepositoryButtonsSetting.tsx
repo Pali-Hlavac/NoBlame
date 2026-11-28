@@ -4,8 +4,10 @@ import { useAppSettings, useChangeSettings } from "../hooks/useAppSettings";
 
 const BUTTONS: readonly { value: RepositoryButton; label: string }[] = [
   { value: "pull", label: "Pull on each repository" },
+  { value: "fetch", label: "Fetch on each repository" },
   { value: "push", label: "Push on each repository" },
   { value: "pullAll", label: "Pull all on each group" },
+  { value: "fetchAll", label: "Fetch all on each group" },
   { value: "pushAll", label: "Push all on each group" },
 ];
 
@@ -27,7 +29,8 @@ export function RepositoryButtonsSetting() {
       <legend className="text-sm font-medium">Quick buttons</legend>
       <p className="text-xs text-muted-foreground">
         Shown when the pointer is over a row (or it has focus). Push sends the current branch to its
-        upstream; Pull all and Push all start one job per repository in the group.
+        upstream; Pull all, Fetch all and Push all start one job per repository in the group. A
+        button spins while its job runs.
       </p>
       <div className="space-y-1.5">
         {BUTTONS.map((button) => (

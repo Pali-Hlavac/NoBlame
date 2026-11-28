@@ -40,6 +40,20 @@ pub(super) fn branch_error(error: BranchError) -> AppError {
             format!("{name} changed since it was shown, so nothing was done."),
         )
         .with_hint("The graph and the Branches module show it as it is now; try again there."),
+        BranchError::Diverged {
+            branch,
+            remote,
+            ahead,
+        } => AppError::new(
+            ErrorCode::InvalidInput,
+            format!(
+                "{branch} has {} that {remote} does not have, so it was not moved and nothing changed.",
+                commits(ahead)
+            ),
+        )
+        .with_hint(format!(
+            "Check out {branch} and merge or rebase it onto {remote} instead, or push it first."
+        )),
         BranchError::Detached => AppError::new(
             ErrorCode::InvalidInput,
             "HEAD is not on a branch, so there is nothing to push.",
@@ -57,6 +71,15 @@ pub(super) fn branch_error(error: BranchError) -> AppError {
                 format!("Counting the commits failed: {error}"),
             )
         }
+    }
+}
+
+/// "1 commit", "3 commits".
+fn commits(count: u32) -> String {
+    if count == 1 {
+        "1 commit".to_owned()
+    } else {
+        format!("{count} commits")
     }
 }
 

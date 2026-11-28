@@ -29,6 +29,8 @@ The **Changes** list has the files you changed, new files (**?**) and files with
   a Mac) adds or removes a file, **Shift+click** chooses every file from the last one you
   clicked, **Ctrl+Shift+click** adds those, **Ctrl+A** chooses all. Then press **Space**, click
   **+** (or **−**) on one of them, or right-click them: what you do applies to all of them.
+- After you stage or unstage a file with **Space**, the next file is chosen, as if you had
+  clicked it. **Shift+click** then chooses the files from that one.
 - **Stage all** and **Unstage all** move every file at once.
 - Staging a file with conflicts tells Git you have resolved them. NoBlame asks first; check that
   no conflict markers (`<<<<<<<`, `>>>>>>>`) are left in the file.

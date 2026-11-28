@@ -57,7 +57,13 @@ zoom out around the line you are reading.
 To copy code from a diff, drag over the lines and press **Ctrl+C** (**⌘C** on a Mac). You get
 just the code: no line numbers and no `+` or `-`. In side by side, the selection stays on the
 side where you started it. You can also start dragging in the empty space after the end of a
-line.
+line, even when a long line makes the diff scroll sideways.
+
+To select whole lines, click or drag over the line numbers or the `+` and `-` signs, as in a
+code editor. The copied text still has no line numbers and no `+` or `-`. In a diff of changes
+you have not committed, a click on the line numbers still chooses the line for staging (see
+[Committing](committing.md#staging-part-of-a-file)); dragging from there to another line selects
+the text instead.
 
 To look at a file in another program, click the window icon beside its name, **Open in diff
 tool**. Choose the program in **Settings → Diff → External diff tool** (the merge tool for

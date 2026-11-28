@@ -106,11 +106,19 @@ export function branchMenu(
           : []),
         ...tail,
       ];
-    case "remote":
+    case "remote": {
+      const local = actions.localOf(target.name);
       return [
         item("checkout", "Check out as a new local branch…", () => {
           actions.checkoutRemote(target);
         }),
+        ...(local
+          ? [
+              item("checkout-reset", "Check out and reset local", () => {
+                actions.checkoutResetLocal(local, target.name);
+              }),
+            ]
+          : []),
         merge,
         rebase,
         ...create,
@@ -120,6 +128,7 @@ export function branchMenu(
         }),
         ...tail,
       ];
+    }
     case "tag":
       return [
         merge,

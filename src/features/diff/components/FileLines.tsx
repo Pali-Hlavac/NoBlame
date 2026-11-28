@@ -4,6 +4,8 @@ import { InlineError } from "@/shared/components/InlineError";
 import type { DiffLineDto, FileDiffDto } from "@/shared/ipc/bindings";
 
 import { useFileViewPages, type FileViewRequest } from "../api/view";
+import { useGutterDrag } from "../hooks/useGutterDrag";
+import { ROW_WIDTH_STYLE, useRowWidth } from "../hooks/useRowWidth";
 import { rowAt, useVirtualRows } from "../hooks/useVirtualRows";
 import { MAX_SHOWN_ROWS, ROW_HEIGHT_PX } from "../lib/constants";
 import { gutterDigits } from "../lib/format";
@@ -54,6 +56,7 @@ function FileRow({ line, digits, gutter }: FileRowProps) {
         {gutterCell}
         <span
           aria-hidden
+          data-line-gutter
           className="border-r border-border px-2 text-right text-muted-foreground select-none"
         >
           <span className="inline-block" style={{ width: `${digits}ch` }}>
@@ -62,7 +65,7 @@ function FileRow({ line, digits, gutter }: FileRowProps) {
         </span>
       </span>
       {/* Fills the row, so a selection can also start after the end of the line. */}
-      <span className="flex-1 pr-4 pl-3 whitespace-pre select-text">
+      <span data-line-text className="flex-1 pr-4 pl-3 whitespace-pre select-text">
         <LineText text={line.text} kind="context" highlights={[]} syntax={line.syntax} />
         {line.truncated && (
           <span className="pl-2 text-muted-foreground italic select-none">{TRUNCATED_NOTE}</span>
@@ -91,14 +94,17 @@ export function FileLines({ request, view, label, gutter }: FileLinesProps) {
   const results = useFileViewPages(request, pages);
   const failed = results.find((result) => result.error)?.error;
   const digits = gutterDigits(0, view.newLines);
+  useRowWidth(viewport, view);
+  const onMouseDown = useGutterDrag(viewport);
 
   const rows = [];
   for (let index = first; index <= last; index++) {
     rows.push(
       <div
         key={index}
+        data-row={index}
         className="absolute left-0 min-w-full"
-        style={{ top: index * ROW_HEIGHT_PX, height: ROW_HEIGHT_PX }}
+        style={{ top: index * ROW_HEIGHT_PX, height: ROW_HEIGHT_PX, ...ROW_WIDTH_STYLE }}
       >
         <FileRow line={rowAt(results, pages, index)} digits={digits} gutter={gutter} />
       </div>,
@@ -108,6 +114,8 @@ export function FileLines({ request, view, label, gutter }: FileLinesProps) {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {failed !== undefined && <InlineError error={failed} className="m-2" />}
+      {/* A mouse down on the line numbers selects whole lines (`useGutterDrag`). */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
       <div
         ref={viewport}
         role="region"
@@ -117,6 +125,7 @@ export function FileLines({ request, view, label, gutter }: FileLinesProps) {
         tabIndex={0}
         className={`${REGION_CLASSES} overflow-auto`}
         onScroll={onScroll}
+        onMouseDown={onMouseDown}
       >
         <div style={{ height: count * ROW_HEIGHT_PX }}>{rows}</div>
       </div>

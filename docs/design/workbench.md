@@ -273,3 +273,26 @@ Ideas from the owner, newest last, with where each one is planned.
   Settings (Wayland has no window icons in general use). For now the user guide says so. Later,
   if nothing at run time works: choose the icon when installing (or a command that rewrites the
   installed `.desktop` icon) → backlog, not scheduled.
+- 2026-11-28, the owner's notes (owner's answers in brackets), all done:
+  - Diff: with a long line, the other added and removed lines are not coloured to the end when
+    scrolled sideways, and the free space cannot start a selection → fixed. Select whole lines
+    by dragging over the line numbers or the `+`/`-` markers, still copied without them (select
+    the text of whole lines; a click on the numbers in a working tree diff still chooses the line
+    for staging) → done.
+  - A bright yellow frame around a list after staging with Space or Shift+click, also in the
+    diff and other modules (a thin outline on the active row instead) → done.
+  - Checking out a remote branch whose local branch exists: **Check out and reset local**, only
+    when the local branch has no commits the remote one lacks → done.
+  - Many tags hide the commit message in the graph (stacked like playing cards, the first one
+    on top with a bit of the others showing; spread out on hover so each tag's tooltip works;
+    the owner then added branches, remote branches, stashes and a submodule's superproject
+    branches, each kind its own stack)
+    → done.
+  - Pull, Push (and Fetch) buttons spin while their job runs, in the toolbar and on the quick
+    buttons; each repository shows its own state, so several can pull at once → done (the quick
+    buttons already spun; the toolbar now does).
+  - The status bar's **Jobs** turns red after a failed job, until the list is opened → done.
+  - Quick buttons: Fetch on repositories; Fetch all on groups → done.
+  - After staging with Space, the next file acts as if clicked, so Shift+click chooses from it
+    → done.
+  - A checkout refused for an uncommitted change said nothing (from the graph's menu) → fixed.

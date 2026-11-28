@@ -42,7 +42,10 @@ explains them. Organization: [ADR 0005](../adr/0005-code-organization.md).
 - Accessibility: every interactive element has a visible focus state and an accessible name;
   `eslint-plugin-jsx-a11y` runs in lint, `pnpm test:a11y` audits the rendered components with
   axe-core, and `src/app/contrast.test.ts` keeps text at 4.5:1 and focus rings and graph lines at
-  3:1 in both themes. A list option holds no controls of its own: buttons in a row are for the
+  3:1 in both themes. Big focusable areas use `src/shared/lib/focusStyles.ts` instead of the
+  yellow ring: a list (`LIST_FOCUS_GROUP`) outlines its active row (`ACTIVE_ROW_FOCUS`) while
+  it has keyboard focus, and an area without rows (the diff, the Git output) shows the ring only
+  when reached with Tab (`TAB_FOCUS_RING`, the `tab-focus:` variant). A list option holds no controls of its own: buttons in a row are for the
   mouse (`aria-hidden` wrapper, `tabIndex={-1}`, no focus on mouse down) and the keyboard does
   the same through the list.
 - Every async view renders loading, error and empty states (`LoadingState`, `ErrorState`,

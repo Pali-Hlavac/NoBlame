@@ -34,6 +34,11 @@ stays readable.
 - The commit you have checked out has a yellow ring, and its branch label is outlined.
 - Green labels are your local branches, blue labels are branches on a remote (such as
   `origin/main`), amber labels are tags. A yellow **HEAD** label means you are not on a branch.
+- A commit with several tags shows them stacked like a hand of cards: the first tag, with the
+  edges of the others behind it, so the commit message stays readable. Point at the stack to
+  spread the tags out and read each one. Several local branches, several remote branches and
+  several stashes on one commit stack the same way, each kind on its own; the branch you are on
+  stays on top. In a submodule, so do the branches of the main repository.
 - When your branch and the remote branch it pulls from and pushes to are on different commits,
   each label has a small arrow pointing up or down to the other one. Click the arrow to select
   the other commit.

@@ -58,6 +58,17 @@ export function useCheckoutBranch(repoId: number) {
   });
 }
 
+/** "Check out and reset local"; resolves to the number of commits the branch moved. */
+export function useCheckoutResetLocal(repoId: number) {
+  const refresh = useRefresh(repoId);
+  return useMutation({
+    mutationFn: ({ local, remote }: { local: string; remote: string }) =>
+      unwrap(commands.checkoutResetLocal(repoId, local, remote)),
+    meta: { silent: true, activity: "Checking out the branch" },
+    onSettled: refresh,
+  });
+}
+
 /** Checks out a commit without a branch. */
 export function useCheckoutCommit(repoId: number) {
   const refresh = useRefresh(repoId);

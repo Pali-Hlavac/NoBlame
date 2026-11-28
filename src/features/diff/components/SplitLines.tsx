@@ -3,6 +3,7 @@ import { useContext, useRef, type KeyboardEvent, type WheelEvent } from "react";
 import { InlineError } from "@/shared/components/InlineError";
 
 import { useSplitDiffPages } from "../api/diff";
+import { useGutterDrag } from "../hooks/useGutterDrag";
 import { LineStagingContext, clickLine } from "../hooks/useLineStaging";
 import { rowAt, useVirtualRows } from "../hooks/useVirtualRows";
 import { ROW_HEIGHT_PX } from "../lib/constants";
@@ -48,6 +49,7 @@ export function SplitLines({ request, diff, count, label, viewport, scrollTop }:
   };
 
   const staging = useContext(LineStagingContext);
+  const gutterDrag = useGutterDrag(viewport);
   const keysOfRow = (index: number): LineKey[] => {
     const line = rowAt(results, pages, index);
     return [keyOfCell(line?.left), keyOfCell(line?.right)].filter((key) => key !== undefined);
@@ -72,6 +74,7 @@ export function SplitLines({ request, diff, count, label, viewport, scrollTop }:
     rows.push(
       <div
         key={index}
+        data-row={index}
         className="absolute right-0 left-0"
         style={{ top: index * ROW_HEIGHT_PX, height: ROW_HEIGHT_PX }}
       >
@@ -99,6 +102,7 @@ export function SplitLines({ request, diff, count, label, viewport, scrollTop }:
         onMouseDown={(event) => {
           const half = event.target instanceof Element ? event.target.closest("[data-side]") : null;
           event.currentTarget.dataset.selecting = half?.getAttribute("data-side") ?? "";
+          gutterDrag(event);
         }}
       >
         <div style={{ height: count * ROW_HEIGHT_PX }}>{rows}</div>

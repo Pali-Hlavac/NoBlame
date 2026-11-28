@@ -47,17 +47,20 @@ export function DiffRow({ line, digits, choice }: DiffRowProps) {
           {numbers}
         </LineChoiceButton>
       ) : (
-        <span aria-hidden className={gutter}>
+        <span aria-hidden data-line-gutter className={gutter}>
           {numbers}
         </span>
       )}
       {/* Not selectable, so copied text has no + and - (screen readers hear "added:"). */}
-      <span className="w-5 shrink-0 text-center select-none">
+      <span data-line-gutter className="w-5 shrink-0 text-center select-none">
         <span aria-hidden>{MARKERS[line.kind]}</span>
         <span className="sr-only">{SPOKEN[line.kind]}</span>
       </span>
       {/* Fills the row, so a selection can also start after the end of the line. */}
-      <span className={cn("flex-1 pr-4 whitespace-pre", SELECTABLE[line.kind] && "select-text")}>
+      <span
+        data-line-text={SELECTABLE[line.kind] ? "" : undefined}
+        className={cn("flex-1 pr-4 whitespace-pre", SELECTABLE[line.kind] && "select-text")}
+      >
         {line.kind === "noNewline" ? (
           "No newline at end of file"
         ) : (

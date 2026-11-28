@@ -27,9 +27,11 @@ export function LineChoiceButton({ choice, label, className, children }: LineCho
     <button
       type="button"
       tabIndex={-1}
+      // A drag from here selects the text of whole lines instead (`useGutterDrag`).
+      data-line-gutter
       aria-pressed={choice.selected}
       aria-label={`Choose ${label}`}
-      title="Choose this line (Shift+click: every changed line up to here)"
+      title="Choose this line (Shift+click: every changed line up to here; drag: select the text)"
       className={cn(
         className,
         "cursor-pointer outline-none hover:bg-primary/15 focus-visible:ring-2 focus-visible:ring-ring",

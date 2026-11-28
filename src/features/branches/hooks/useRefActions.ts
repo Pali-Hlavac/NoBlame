@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-import { toast } from "sonner";
 
 import type { RefActions } from "@/features/graph";
 import {
@@ -14,19 +13,23 @@ import { openArchive, openCreatePatches } from "@/features/patches";
 import { startJob } from "@/features/jobs";
 import { useActiveRepository } from "@/features/repositories";
 import { useAppSettings } from "@/features/settings";
-import { commands, toIpcError, unwrap } from "@/shared/ipc/client";
-import { actionDone } from "@/shared/lib/actionDone";
+import { commands, unwrap } from "@/shared/ipc/client";
 
-import { useCheckoutBranch } from "../api/branches";
+import { useCheckoutBranch, useCheckoutResetLocal } from "../api/branches";
+import { toastCheckout } from "../lib/checkoutToast";
+import { branchOfRemote } from "../lib/names";
 import { openBranchDialog } from "../store/dialog";
+import { useRefNames } from "./useRefNames";
 
 /**
- * Branch and tag actions for one repository: checking out a local branch runs at once (a toast
- * tells how it went, with git's words when it refused); the rest open their dialog.
+ * Branch and tag actions for one repository: checking out a local branch, and checking out and
+ * resetting one to its remote branch, run at once (a toast tells how it went, with git's words
+ * when it refused); the rest open their dialog.
  */
 export function useRefActions(repoId: number): RefActions {
-  const checkout = useCheckoutBranch(repoId);
-  const { mutate } = checkout;
+  const checkout = useCheckoutBranch(repoId).mutateAsync;
+  const resetLocal = useCheckoutResetLocal(repoId).mutateAsync;
+  const names = useRefNames(repoId);
   const bisect = useBisectActions(repoId);
   const active = useActiveRepository().summary;
   // Archives run as jobs, which open the repository by its folder.
@@ -37,21 +40,24 @@ export function useRefActions(repoId: number): RefActions {
   return useMemo(
     () => ({
       checkoutBranch: (name) => {
-        const id = toast.loading(`Checking out ${name}…`);
-        mutate(name, {
-          onSuccess: () => {
-            toast.success(`Switched to ${name}`, { id });
-            actionDone("switch");
-          },
-          onError: (error) => {
-            const { message, hint } = toIpcError(error);
-            toast.error(`Could not check out ${name}`, {
-              id,
-              description: hint ? `${message}\n\n${hint}` : message,
-              // git's message comes in lines; keep them.
-              classNames: { description: "whitespace-pre-line" },
-            });
-          },
+        toastCheckout(() => checkout(name), {
+          loading: `Checking out ${name}…`,
+          done: () => `Switched to ${name}`,
+          failed: `Could not check out ${name}`,
+        });
+      },
+      localOf: (remote) => {
+        const local = branchOfRemote(remote);
+        return local !== remote && names.branches.has(local) ? local : null;
+      },
+      checkoutResetLocal: (local, remote) => {
+        toastCheckout(() => resetLocal({ local, remote }), {
+          loading: `Checking out ${local} at ${remote}…`,
+          done: (moved) =>
+            moved === 0
+              ? `Switched to ${local}`
+              : `Switched to ${local}, moved ${moved.toLocaleString()} ${moved === 1 ? "commit" : "commits"} forward to ${remote}`,
+          failed: `Could not check out ${local} at ${remote}`,
         });
       },
       checkoutCommit: (commit) => {
@@ -113,6 +119,6 @@ export function useRefActions(repoId: number): RefActions {
         startJob(unwrap(commands.runScript(request)), "script");
       },
     }),
-    [bisect, branch, mutate, path, repoId, scripts],
+    [bisect, branch, checkout, names, path, repoId, resetLocal, scripts],
   );
 }

@@ -147,6 +147,8 @@ describe("commitMenu", () => {
       checkoutBranch: vi.fn(),
       checkoutCommit: vi.fn(),
       checkoutRemote: vi.fn(),
+      localOf: () => null,
+      checkoutResetLocal: vi.fn(),
       createBranch: vi.fn(),
       createTag: vi.fn(),
       renameBranch: vi.fn(),

@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import type { RowGesture } from "@/shared/components/VirtualList";
 import type { WorkingFileDto } from "@/shared/ipc/bindings";
 
-import { NOTHING_PICKED, pick, pickAll, pickedPaths, togglePick } from "../lib/pick";
+import { NOTHING_PICKED, pick, pickAll, pickedPaths, settled, togglePick } from "../lib/pick";
 
 /** The files chosen in one Commit list (see `lib/pick.ts`) and what changes the choice. */
 export interface PickedFiles {
@@ -36,7 +36,7 @@ export function usePickedFiles(
     current: chosenFiles.length > 0 ? chosenFiles : cursorFile ? [cursorFile] : [],
     actedOn: (file) => (chosen.size > 1 && chosen.has(file.path) ? chosenFiles : [file]),
     move: (index, gesture) => {
-      setPicked(pick(picked, chosen, paths, index, gesture));
+      setPicked(pick(settled(picked, cursor), chosen, paths, index, gesture));
     },
     toggleCursor: () => {
       if (cursor !== undefined) setPicked(togglePick(chosen, cursor));

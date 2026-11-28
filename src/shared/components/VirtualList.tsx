@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import { useElementSize } from "@/shared/hooks/useElementSize";
 import { useKeepFocus } from "@/shared/hooks/useKeepFocus";
 import { cn } from "@/shared/lib/cn";
+import { ACTIVE_ROW_FOCUS, LIST_FOCUS_GROUP } from "@/shared/lib/focusStyles";
 import { nextRow } from "@/shared/lib/listNavigation";
 
 /** How a row was reached, for lists that choose several rows (Ctrl or Cmd, Shift, a right click). */
@@ -121,7 +122,7 @@ export function VirtualList(props: VirtualListProps) {
         aria-label={props.rowLabel(index)}
         aria-level={props.tree?.level(index)}
         aria-expanded={props.tree?.expanded(index)}
-        className="absolute right-0 left-0"
+        className={cn("absolute right-0 left-0", active && ACTIVE_ROW_FOCUS)}
         style={{ top: index * rowHeight, height: rowHeight }}
         onMouseDown={(event) => {
           const gesture = gestureOf(event, "pointer", event.button !== 0);
@@ -151,10 +152,7 @@ export function VirtualList(props: VirtualListProps) {
           : undefined
       }
       tabIndex={0}
-      className={cn(
-        "relative min-h-0 overflow-auto outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
-        props.className,
-      )}
+      className={cn("relative min-h-0 overflow-auto", LIST_FOCUS_GROUP, props.className)}
       onScroll={(event) => {
         setScrollTop(event.currentTarget.scrollTop);
       }}

@@ -43,19 +43,23 @@ function Half({ cell, side, digits, className, choice }: HalfProps) {
           </span>
         </LineChoiceButton>
       ) : (
-        <span aria-hidden className={GUTTER}>
+        <span aria-hidden data-line-gutter className={GUTTER}>
           <span className="inline-block" style={{ width: `${digits}ch` }}>
             {cell.line}
           </span>
         </span>
       )}
       {/* Not selectable, so copied text has no + and - (screen readers hear "added:"). */}
-      <span className="w-5 shrink-0 text-center select-none">
+      <span data-line-gutter className="w-5 shrink-0 text-center select-none">
         <span aria-hidden>{MARKERS[cell.kind]}</span>
         <span className="sr-only">{SPOKEN[cell.kind]}</span>
       </span>
       <span className="min-w-0 flex-1 overflow-hidden">
-        <span className={cn("block pr-4 whitespace-pre", SELECTABLE_SIDE[side])} style={SHIFTED}>
+        <span
+          data-line-text
+          className={cn("block pr-4 whitespace-pre", SELECTABLE_SIDE[side])}
+          style={SHIFTED}
+        >
           <LineText
             text={cell.text}
             kind={cell.kind}

@@ -2,6 +2,8 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Focus reached with Tab (see `shared/lib/focusStyles.ts`). */
+@custom-variant tab-focus (:root[data-tab-focus] &:focus-visible);
 
 /*
  * Brand: teal from the logo background as primary, goldfinch yellow for focus rings.

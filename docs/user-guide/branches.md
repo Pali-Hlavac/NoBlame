@@ -19,6 +19,12 @@ places:
 - **Check out as a new local branch…** on a remote branch (such as `origin/feature`) creates
   your own branch with the same name, switches to it, and connects it to the remote one, so
   pulling and pushing go there.
+- **Check out and reset local** appears on a remote branch when you already have a branch of
+  the same name (`feature` for `origin/feature`). It switches to your branch and moves it to the
+  remote one, so you do not have to pull. It only does this when nothing would be lost: if your
+  branch has commits the remote one does not, NoBlame says how many and changes nothing (merge
+  or rebase instead). Your uncommitted changes stay, unless the switch would overwrite them;
+  then NoBlame says so and changes nothing.
 
 ## Creating
 

@@ -1,4 +1,4 @@
-import { ChevronDownIcon } from "lucide-react";
+import { ChevronDownIcon, LoaderCircleIcon } from "lucide-react";
 
 import { cn } from "@/shared/lib/cn";
 import { Button } from "@/shared/ui/button";
@@ -13,9 +13,10 @@ import { kindIconClass } from "@/shared/lib/workKinds";
 
 import type { ToolbarAction } from "../types";
 
-/** Tooltip text: what it does, or which milestone delivers it. */
+/** Tooltip text: what it does, which milestone delivers it, or that its job runs. */
 function hint(action: ToolbarAction): string {
-  return action.milestone ? `${action.label}: arrives in ${action.milestone}` : action.label;
+  if (action.milestone) return `${action.label}: arrives in ${action.milestone}`;
+  return action.running ?? action.label;
 }
 
 /**
@@ -23,8 +24,9 @@ function hint(action: ToolbarAction): string {
  * say which milestone delivers them, also to keyboard users.
  */
 function ActionButton({ action, className }: { action: ToolbarAction; className?: string }) {
-  const Icon = action.icon;
+  const Icon = action.running ? LoaderCircleIcon : action.icon;
   const stub = action.milestone !== undefined || !action.run;
+  const idle = !stub && action.running === undefined;
   return (
     <Tooltip content={hint(action)}>
       <Button
@@ -34,10 +36,13 @@ function ActionButton({ action, className }: { action: ToolbarAction; className?
         aria-label={hint(action)}
         className={cn("h-7 gap-1.5 px-2", stub && "opacity-50", className)}
         onClick={() => {
-          if (!stub) action.run?.();
+          if (idle) action.run?.();
         }}
       >
-        <Icon className={kindIconClass(action.kind)} aria-hidden />
+        <Icon
+          className={cn(kindIconClass(action.kind), action.running && "animate-spin")}
+          aria-hidden
+        />
         <span className="hidden @3xl:inline">{action.label}</span>
       </Button>
     </Tooltip>

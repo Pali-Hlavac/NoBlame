@@ -1,6 +1,14 @@
 import type { RowGesture } from "@/shared/components/VirtualList";
 
-import { NOTHING_PICKED, pick, pickAll, pickedPaths, togglePick, type Picked } from "./pick";
+import {
+  NOTHING_PICKED,
+  pick,
+  pickAll,
+  pickedPaths,
+  settled,
+  togglePick,
+  type Picked,
+} from "./pick";
 
 const PATHS = ["a", "b", "c", "d", "e"];
 
@@ -33,6 +41,18 @@ describe("pick", () => {
   it("chooses a range with Shift+click, from the last plain click", () => {
     expect(sorted(press([1], [3, { shift: true }]))).toEqual(["b", "c", "d"]);
     expect(sorted(press([3], [1, { shift: true }], [4, { shift: true }]))).toEqual(["d", "e"]);
+  });
+
+  it("starts a range at a file the cursor reached from outside (the next file after staging)", () => {
+    // "b" was clicked, then staged; the cursor moved on to "c" without a click.
+    const before = press([1]);
+    const moved = settled(before, "c");
+    const chosen = pickedPaths(before, PATHS, "c");
+    expect(sorted(pick(moved, chosen, PATHS, 4, gesture({ shift: true })))).toEqual([
+      "c",
+      "d",
+      "e",
+    ]);
   });
 
   it("adds a range with Ctrl+Shift+click", () => {

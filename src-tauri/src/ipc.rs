@@ -115,6 +115,7 @@ pub fn builder() -> Builder<tauri::Wry> {
             lfs::unlock_lfs_file,
             branches::commands::checkout_branch,
             branches::commands::checkout_commit,
+            branches::commands::checkout_reset_local,
             branches::commands::create_branch,
             branches::commands::rename_branch,
             branches::commands::get_unique_commits,

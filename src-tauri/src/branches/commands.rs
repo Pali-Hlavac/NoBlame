@@ -32,6 +32,24 @@ pub async fn checkout_branch(
     Ok(output)
 }
 
+/// "Check out and reset local": checks out the local branch `local` moved to the remote branch
+/// `remote` (`origin/main`). Refuses, changing nothing, when `local` has commits `remote` lacks.
+/// Returns how many commits the branch moved.
+#[tauri::command]
+#[specta::specta]
+pub async fn checkout_reset_local(
+    sessions: State<'_, RepoSessions>,
+    registry: State<'_, Arc<JobRegistry>>,
+    settings: State<'_, SettingsStore>,
+    id: RepoId,
+    local: String,
+    remote: String,
+) -> CommandResult<u32> {
+    let moved = service::checkout_reset_local(&sessions, id, local, remote).await?;
+    follow::after_checkout(&registry, &settings, &sessions, id);
+    Ok(moved)
+}
+
 /// Checks out a commit without a branch (detached HEAD).
 #[tauri::command]
 #[specta::specta]

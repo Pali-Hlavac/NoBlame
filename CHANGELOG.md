@@ -6,6 +6,37 @@ All notable changes to NoBlame are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Check out and reset local** on a remote branch whose local branch exists (graph and
+  Branches module menus): switches to the local branch and moves it to the remote one, only when
+  the local branch has no commits of its own (else it says how many and changes nothing).
+- Diff: click or drag over the line numbers or the `+`/`-` markers to select whole lines; the
+  copied text still has neither. In a working tree diff a click on the numbers still chooses the
+  line for staging.
+- Graph: several tags, local branches, remote branches, stashes or (in a submodule) the
+  superproject's branches on one commit are stacked like cards (one stack per kind, the current
+  branch on top), so the message stays readable; pointing at a stack spreads it out.
+- The toolbar's Pull and Push spin while a pull, fetch or push runs for the repository on
+  screen, each repository with its own state.
+- The status bar's **Jobs** turns red after a job failed, until the list is opened.
+- Repositories module: **Fetch** quick button on repositories and **Fetch all** on groups (also
+  in the group's menu); choose them in Settings → Repositories.
+
+### Changed
+
+- Lists (the graph, the Commit module, trees) outline the active row instead of drawing a
+  yellow frame around the whole list after Space or Shift; the diff and Git's output show their
+  frame only when reached with Tab.
+- Commit module: after staging with Space, Shift+click chooses a range from the next file.
+
+### Fixed
+
+- Diff: with a long line, other added and removed lines lost their colour when scrolled sideways,
+  and the space after short lines could not start a selection.
+- A checkout from the graph's menu that git refused (local changes in the way) showed no reason;
+  a refused checkout's message now also stays on screen longer.
+
 ## [0.3.1] - 2026-11-20
 
 ### Fixed

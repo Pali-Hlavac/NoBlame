@@ -58,7 +58,14 @@ Rows whose text is still loading show a grey placeholder bar.
 | Bisect mark   | `bad` red, `good` green, `skipped` grey, with a search icon (M7 slice 3) |
 
 The branch HEAD points to is bold and outlined. Labels are sorted: detached HEAD, local
-branches, remote branches, tags. The tooltip names the kind and the full short name. Labels are
+branches, remote branches, tags. The tooltip names the kind and the full short name. Two or
+more labels of one kind on one commit (local branches, remote branches, tags; stashes and, in a
+submodule, the superproject's branches too; `components/CommitLabels.tsx`) are
+one `LabelStack` (owner request 2026-11-28): the first label, with up to three cards' edges
+peeking out behind it, so the message keeps its room; hovering spreads them out side by side,
+each with its own tooltip and upstream arrow (`lib/labelGroups.ts` groups each kind where its
+first label was and puts the branch HEAD points to on top). Detached HEAD and bisect marks
+never stack. Labels are
 truncated when the column is narrow.
 
 **Upstream arrows** (owner request 2026-11-16, as in Git Extensions): a local branch whose

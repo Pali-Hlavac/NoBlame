@@ -68,6 +68,7 @@
     "allow-get-change-counts",
     "allow-checkout-branch",
     "allow-checkout-commit",
+    "allow-checkout-reset-local",
     "allow-create-branch",
     "allow-rename-branch",
     "allow-get-unique-commits",

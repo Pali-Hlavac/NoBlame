@@ -39,7 +39,7 @@ export function OutputConsole({ job, lines }: OutputConsoleProps) {
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={0}
       aria-label={`Output of ${job.title}`}
-      className="min-h-0 flex-1 overflow-auto bg-muted/60 px-3 py-2 font-mono text-xs leading-relaxed whitespace-pre-wrap outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+      className="min-h-0 flex-1 overflow-auto bg-muted/60 px-3 py-2 font-mono text-xs leading-relaxed whitespace-pre-wrap outline-none tab-focus:ring-2 tab-focus:ring-ring tab-focus:ring-inset"
       onScroll={(event) => {
         const element = event.currentTarget;
         follow.current =

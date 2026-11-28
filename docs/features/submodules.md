@@ -68,8 +68,9 @@ Owner request 2026-11-16: submodules follow the commits their repository records
 ## The superproject's branches in a submodule's graph
 
 Owner request 2026-11-16. A submodule opened in a tab labels the commits its superproject's
-local branches record for it: an outlined purple badge `app: main, release` after the
-references, its tooltip "In app, main, release record this commit". Read with gix
+local branches record for it: an outlined purple badge `app: main` per branch after the
+references, its tooltip "In app, main records this commit"; two or more are one `LabelStack`
+(owner request 2026-11-28), its tooltip "2 branches of app record this commit: main, release". Read with gix
 (`superproject_pointers`: the repository containing the submodule's folder, then one tree
 lookup per local branch, at most 2,000 branches; `get_superproject_branches` adds the rows).
 Those branches move in another repository, so they are read again when the window regains

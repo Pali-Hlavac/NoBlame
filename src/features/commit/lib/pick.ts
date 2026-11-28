@@ -33,6 +33,16 @@ export function pickedPaths(
   return new Set([...picked.paths].filter((path) => listed.has(path)));
 }
 
+/**
+ * The choice as it stands for `cursor`: when the cursor was moved from outside (a file shown
+ * from the graph, the next file after staging with Space), that file alone, and ranges start
+ * there, as if it had been clicked.
+ */
+export function settled(picked: Picked, cursor: string | undefined): Picked {
+  if (cursor === undefined || picked.cursor === cursor) return picked;
+  return { paths: new Set([cursor]), anchor: cursor, cursor };
+}
+
 function range(paths: readonly string[], from: number, to: number): string[] {
   return paths.slice(Math.min(from, to), Math.max(from, to) + 1);
 }

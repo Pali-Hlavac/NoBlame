@@ -51,6 +51,14 @@ slice 3c (syntax highlighting) and slice 3d (images, `.gitattributes`): slice 3 
   of the lines is copied: no line numbers, no `+` or `-`, no hunk headers or notes. Side by side,
   a selection stays in the half it started in. Only rows on screen exist, so a selection reaches
   as far as you can drag without scrolling far away.
+- **Selecting whole lines** (owner request 2026-11-28): a press on the line numbers or a `+`/`-`
+  marker selects that line's text, a drag selects every line passed (the region scrolls when the
+  pointer leaves it). In a working tree diff a click on the line numbers still chooses the line
+  for staging (Shift+click a range); only a drag to another row selects text, and the click after
+  it is swallowed.
+- **Long lines**: in the unified view and the file view every row is as wide as the widest row
+  rendered so far, so added and removed lines keep their colour to the end and a selection can
+  start in the space after any line, also when scrolled sideways.
 - The header shows the file name, its folder (or the old name of a rename), the status and the
   added and removed line counts.
 - **Images** (PNG, JPEG, GIF, WebP, BMP, ICO, AVIF) are shown before and after, side by side
@@ -139,6 +147,14 @@ slice 3c (syntax highlighting) and slice 3d (images, `.gitattributes`): slice 3 
   `select-text`, while the line numbers, the markers (with the screen-reader words "added:" and
   "removed:") and notes stay `select-none`. Side by side, a mouse down marks its half on the
   scrolling element (`data-selecting`), which makes the other half's text unselectable.
+- **Line selection by the gutter**: rows carry `data-row`, gutters (line numbers, markers, the
+  line choice buttons) `data-line-gutter`, a line's selectable text `data-line-text`, halves
+  `data-side`. `useGutterDrag` (the region's mouse down) selects from the anchor row's text to
+  the current row's with `Selection.setBaseAndExtent` (`lib/gutterDrag.ts`).
+- **Row width**: rows are absolutely placed, so their parent does not grow with a long one.
+  `useRowWidth` measures the region's `scrollWidth` after each render and keeps the widest in
+  `--diff-row-width` on the region (no re-render); rows use `ROW_WIDTH_STYLE`
+  (`min-width: max(100%, var(--diff-row-width))`). It starts again for another diff.
 - The chosen path and the compared parent live in `features/selection` (`selectFile`,
   `compareWithParent`); `showDiffTab` in `features/workspace` opens the tab.
 - **Working tree files** (M4 slice 1, `WorkingTreeDiff`): with a working tree row selected, the

@@ -23,7 +23,7 @@ server's default branch, HTTPS ⇄ SSH, Open in browser, passwords and old-serve
 | Command palette, group "Remote"                                         | The same, while a repository is active (pull and push only on a branch)                                          |
 | Branches module and the graph's branch menus                            | Local branch: Push…; remote branch: Delete on the remote…; tag: Push…, Delete on a remote…                       |
 | Repositories module: a repository's **…** menu                          | Pull, Fetch, Push (open or closed repositories); also quick buttons, by setting                                  |
-| Repositories module: a group's menu                                     | Pull all, Push all (one job per repository); also quick buttons, by setting                                      |
+| Repositories module: a group's menu                                     | Pull all, Fetch all, Push all (one job per repository); also quick buttons, by setting                           |
 | Branches module: the cloud button; palette **Manage remotes…**          | The Remotes dialog (add, edit, remove, fetch a remote)                                                           |
 | Welcome tab, Repositories module toolbar, palette **Clone repository…** | The Clone dialog                                                                                                 |
 
@@ -44,7 +44,13 @@ fetch --progress a; git fetch --progress --append b`; its log has a `$ <command>
   the window, moves while any job runs (it fills up while one job reports a percent). The status bar shows
   "Fetch: Receiving objects 45%" while it runs (with "+1" when more run); clicking it lists
   running and recent jobs: a progress bar with git's phase, size and speed, the time taken,
-  **Cancel**, **Copy command** and **Log** (git's output, the command line first).
+  **Cancel**, **Copy command** and **Log** (git's output, the command line first). After a job
+  failed it turns red ("Jobs: 1 failed") until the list is opened (`seenUpTo` in
+  `store/panel.ts`: the newest job id shown while the list was open; owner request 2026-11-28).
+- The toolbar's **Pull** spins while a pull or fetch runs for the repository on screen, **Push**
+  while a push runs (`ToolbarAction.running`, from `useJobRunning` on the active tab's path); the
+  tooltip says which job runs and a click starts nothing more. Another repository's tab shows
+  its own state, so several repositories can pull at once.
 - When it ends, a toast says what changed: "Fetch: 2 new, 1 updated, 1 pruned", "Already up to
   date", or "Fetch failed" with git's `fatal:` lines and **Show log**. Cancelled jobs say so.
 - **Cancel** kills git and everything it started (`git-remote-https`, `ssh`), so nothing goes on

@@ -59,6 +59,7 @@ const ACTION_ICONS: Readonly<Record<string, ActionIcon>> = {
   compare: COMPARE,
   browse: { icon: FolderTreeIcon, tone: "history" },
   checkout: CHECKOUT,
+  "checkout-reset": CHECKOUT,
   "create-branch": { icon: GitBranchPlusIcon, tone: "branches" },
   "create-tag": { icon: TagIcon, tone: "branches" },
   merge: { icon: GitMergeIcon, tone: "branches" },

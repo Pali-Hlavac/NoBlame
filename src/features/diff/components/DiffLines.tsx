@@ -4,7 +4,9 @@ import { InlineError } from "@/shared/components/InlineError";
 import type { DiffLayout, FileDiffDto } from "@/shared/ipc/bindings";
 
 import { useDiffPages, type DiffRequest } from "../api/diff";
+import { useGutterDrag } from "../hooks/useGutterDrag";
 import { LineStagingContext, clickLine } from "../hooks/useLineStaging";
+import { ROW_WIDTH_STYLE, useRowWidth } from "../hooks/useRowWidth";
 import { rowAt, useVirtualRows } from "../hooks/useVirtualRows";
 import { MAX_SHOWN_ROWS, ROW_HEIGHT_PX } from "../lib/constants";
 import { gutterDigits } from "../lib/format";
@@ -22,6 +24,8 @@ function UnifiedLines({ request, diff, count, label, viewport, scrollTop }: Line
   const failed = results.find((result) => result.error)?.error;
   const digits = gutterDigits(diff.oldLines, diff.newLines);
   const staging = useContext(LineStagingContext);
+  useRowWidth(viewport, diff);
+  const onMouseDown = useGutterDrag(viewport);
   const keysOfRow = (index: number): LineKey[] => {
     const key = keyOfRow(rowAt(results, pages, index));
     return key ? [key] : [];
@@ -43,8 +47,9 @@ function UnifiedLines({ request, diff, count, label, viewport, scrollTop }: Line
     rows.push(
       <div
         key={index}
+        data-row={index}
         className="absolute left-0 min-w-full"
-        style={{ top: index * ROW_HEIGHT_PX, height: ROW_HEIGHT_PX }}
+        style={{ top: index * ROW_HEIGHT_PX, height: ROW_HEIGHT_PX, ...ROW_WIDTH_STYLE }}
       >
         <DiffRow line={line} digits={digits} choice={choice} />
       </div>,
@@ -54,6 +59,8 @@ function UnifiedLines({ request, diff, count, label, viewport, scrollTop }: Line
   return (
     <>
       {failed !== undefined && <InlineError error={failed} className="m-2" />}
+      {/* A mouse down on the line numbers or markers selects whole lines (`useGutterDrag`). */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
       <div
         ref={viewport}
         role="region"
@@ -63,6 +70,7 @@ function UnifiedLines({ request, diff, count, label, viewport, scrollTop }: Line
         tabIndex={0}
         className={`${REGION_CLASSES} overflow-auto`}
         onScroll={onScroll}
+        onMouseDown={onMouseDown}
       >
         <div style={{ height: count * ROW_HEIGHT_PX }}>{rows}</div>
       </div>

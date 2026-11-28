@@ -35,6 +35,11 @@ export interface ToolbarAction {
   run?: () => void;
   /** Set for stubs: the milestone that delivers the action (the button is disabled). */
   milestone?: string;
+  /**
+   * Set while its job runs for the repository on screen ("Pull is running"): the button spins
+   * and says so, and does not start another one.
+   */
+  running?: string;
   /** Related actions in a drop-down next to the button (a split button). */
   menu?: readonly ToolbarAction[];
 }

@@ -255,6 +255,12 @@ export const commands = {
 	checkoutBranch: (id: number, name: string) => typedError<string, AppError>(__TAURI_INVOKE("checkout_branch", { id, name })),
 	/**  Checks out a commit without a branch (detached HEAD). */
 	checkoutCommit: (id: number, commit: string) => typedError<string, AppError>(__TAURI_INVOKE("checkout_commit", { id, commit })),
+	/**
+	 *  "Check out and reset local": checks out the local branch `local` moved to the remote branch
+	 *  `remote` (`origin/main`). Refuses, changing nothing, when `local` has commits `remote` lacks.
+	 *  Returns how many commits the branch moved.
+	 */
+	checkoutResetLocal: (id: number, local: string, remote: string) => typedError<number, AppError>(__TAURI_INVOKE("checkout_reset_local", { id, local, remote })),
 	/**  Creates a branch, and checks it out when asked. */
 	createBranch: (id: number, request: CreateBranchRequestDto) => typedError<string, AppError>(__TAURI_INVOKE("create_branch", { id, request })),
 	/**  Renames a branch, checked first to still point where the user saw it. */
@@ -2473,10 +2479,14 @@ export type RepositoriesSettings = {
 export type RepositoryButton = 
 /**  Pull on each repository. */
 "pull" | 
+/**  Fetch (the default remote) on each repository. */
+"fetch" | 
 /**  Push (the current branch to its upstream) on each repository. */
 "push" | 
 /**  Pull all on each group. */
 "pullAll" | 
+/**  Fetch all on each group. */
+"fetchAll" | 
 /**  Push all on each group. */
 "pushAll";
 

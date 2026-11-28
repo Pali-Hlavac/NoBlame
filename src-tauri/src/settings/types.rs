@@ -171,10 +171,14 @@ impl Default for RepositoriesSettings {
 pub enum RepositoryButton {
     /// Pull on each repository.
     Pull,
+    /// Fetch (the default remote) on each repository.
+    Fetch,
     /// Push (the current branch to its upstream) on each repository.
     Push,
     /// Pull all on each group.
     PullAll,
+    /// Fetch all on each group.
+    FetchAll,
     /// Push all on each group.
     PushAll,
 }

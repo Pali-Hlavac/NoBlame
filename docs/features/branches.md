@@ -43,6 +43,19 @@ The Branches module itself (sections, filter, sort) is described in
   (`origin/feature/x` → `feature/x`), checked at once against existing branches. It runs
   `git switch --track --create=<name> refs/remotes/<remote>/<branch>`, so the new branch tracks
   it whatever `branch.autoSetupMerge` says.
+- **Check out and reset local** (owner request 2026-11-28) is offered on a remote branch when a
+  local branch of its name exists (`origin/feature/x` → `feature/x`; `RefActions.localOf`), in
+  the graph's and the Branches module's menus. It runs at once with a toast:
+  `git rev-list --left-right --count refs/heads/<local>...refs/remotes/<remote>` first; when the
+  local branch has commits the remote one lacks, nothing runs and the toast says how many, with
+  the hint to merge or rebase (`BranchError::Diverged`). Otherwise
+  `git switch --no-track --force-create=<local> refs/remotes/<remote>`: one step, so a switch
+  refused for local changes moves nothing; `--no-track` keeps the branch's upstream setting.
+  The toast says how many commits it moved forward.
+- **The checkout toast** follows the mutation's promise (`lib/checkoutToast.ts`), not
+  `mutate`'s callbacks, which TanStack Query drops when the asking component gets a new observer:
+  a checkout refused from the graph's menu said nothing before (fixed 2026-11-28). A refusal
+  stays 12 s instead of sonner's 4 s, so git's lines can be read.
 - **Create a branch**: a name and **Check out the new branch** (on by default). From a commit
   it starts at the commit id; from the Branches module at the full reference name
   (`refs/remotes/origin/x`), so git's `branch.autoSetupMerge` decides tracking as usual. Runs
@@ -90,9 +103,11 @@ The Branches module itself (sections, filter, sort) is described in
 
 - `crates/git-core/src/branch/`: `write.rs` (switch, create, rename, delete), `tag.rs`,
   `unique.rs` (the commits only one reference holds), `upstream.rs` (list, count, set, unset),
+  `reset_local.rs` (check out and reset local),
   `mod.rs` (`validate_name`, `check_ref`, `head_commit`, `BranchError`). Tests:
-  `tests/branch_write.rs`, `tests/branch_upstream.rs`.
-- `src-tauri/src/branches/`: commands `checkout_branch`, `checkout_commit`, `create_branch`,
+  `tests/branch_write.rs`, `tests/branch_upstream.rs`, `tests/branch_reset_local.rs`.
+- `src-tauri/src/branches/`: commands `checkout_branch`, `checkout_commit`,
+  `checkout_reset_local`, `create_branch`,
   `rename_branch`, `get_unique_commits`, `delete_ref`, `create_tag`, and in `upstream.rs`
   `get_upstreams`, `get_ahead_behind`, `set_upstream`; errors in `repository/branch_error.rs`.
 - `src/features/branches/`: `api/branches.ts`, `hooks/useRefActions.ts` (the actions),

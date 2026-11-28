@@ -4,6 +4,8 @@ import { select as selectAny, useSelection, type Selection } from "@/features/se
 import type { CommitRowDto, GraphSummary } from "@/shared/ipc/bindings";
 import { useElementSize } from "@/shared/hooks/useElementSize";
 import { useNow } from "@/shared/hooks/useNow";
+import { cn } from "@/shared/lib/cn";
+import { LIST_FOCUS_GROUP } from "@/shared/lib/focusStyles";
 import { nextRow } from "@/shared/lib/listNavigation";
 import { pagesFor } from "@/shared/lib/paging";
 
@@ -213,7 +215,10 @@ export function GraphTable({ repoId, repoPath, hasWorkingTree, summary }: GraphT
           aria-label={`Commit history, ${rowCount} commits`}
           aria-activedescendant={visible ? `${idPrefix}-${selectedIndex}` : undefined}
           tabIndex={0}
-          className="relative min-h-0 flex-1 [scrollbar-gutter:stable] overflow-x-hidden overflow-y-auto outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+          className={cn(
+            "relative min-h-0 flex-1 [scrollbar-gutter:stable] overflow-x-hidden overflow-y-auto",
+            LIST_FOCUS_GROUP,
+          )}
           onScroll={(event) => {
             const top = event.currentTarget.scrollTop;
             setScrollTop(top);
